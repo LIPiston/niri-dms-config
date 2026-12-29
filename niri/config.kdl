@@ -1,0 +1,222 @@
+// niri configuration migrated from MangoWM + DMS (2026-12-29).
+// Validate after installing niri with: niri validate
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+    }
+
+    mouse {
+        scroll-factor 1.2
+    }
+
+    // Do NOT enable focus-follows-mouse (matches sloppy_focus=0).
+}
+
+clipboard {
+    disable-primary
+}
+
+// Match 2560x1600@240Hz @ 150% across GPU modes (eDP-1 / eDP-2).
+output "eDP-1" {
+    mode "2560x1600@240"
+    scale 1.5
+    position x=0 y=0
+}
+
+output "eDP-2" {
+    mode "2560x1600@240"
+    scale 1.5
+    position x=0 y=0
+}
+
+layout {
+    gaps 10
+    center-focused-column "never"
+
+    default-column-width {
+        proportion 0.5
+    }
+
+    preset-column-widths {
+        proportion 0.25
+        proportion 0.5
+        proportion 0.75
+        proportion 1.0
+    }
+
+    focus-ring {
+        width 2
+        active-color "#84dbf9"
+        inactive-color "#383f41"
+    }
+
+    border {
+        off
+    }
+
+    shadow {
+        on
+        softness 24
+        spread 4
+        offset x=0 y=4
+        color "#00000066"
+    }
+}
+
+animations {
+    // Keep niri's smooth default spring animations.
+}
+
+cursor {
+    xcursor-theme "Bibata-Original-Classic"
+    xcursor-size 24
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+environment {
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_SESSION_DESKTOP "niri"
+    DESKTOP_SESSION "niri"
+    XDG_SESSION_TYPE "wayland"
+    XCURSOR_THEME "Bibata-Original-Classic"
+    XCURSOR_SIZE "24"
+}
+
+// Three persistent workspaces: work (1), chat (2), sth (3).
+workspace "work"
+workspace "chat"
+workspace "sth"
+
+// Autostart Fcitx5 and switch to Rime after D-Bus is ready (DMS starts via niri.service.wants/dms.service).
+spawn-at-startup "sh" "-c" "fcitx5 -d; for _ in 1 2 3 4 5 6 7 8; do fcitx5-remote --check >/dev/null 2>&1 && fcitx5-remote -s rime >/dev/null 2>&1 && break; sleep 1; done"
+// Start on workspace "chat" after 3s.
+spawn-at-startup "sh" "-c" "sleep 3 && niri msg action focus-workspace chat >/dev/null 2>&1"
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// DMS floating dialogs/windows.
+window-rule {
+    match app-id=r#"^(dev\.duxlabs\.shell|com\.danklinux\.dms)$"#
+    open-floating true
+}
+
+// RustDesk opens floating on workspace "sth".
+window-rule {
+    match app-id=r#"^rustdesk$"#
+    open-floating true
+    open-on-workspace "sth"
+}
+
+binds {
+    // === DMS and applications ===
+    Mod+S { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+E { spawn "nautilus"; }
+    Mod+B { spawn "google-chrome-stable"; }
+    Mod+Return { spawn "kitty"; }
+    Mod+L { spawn "dms" "ipc" "call" "lock" "lock"; }
+    Mod+V { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    Mod+A { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+N { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Mod+I { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Mod+Shift+X { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Ctrl+Shift+Escape { spawn "dms" "ipc" "call" "processlist" "focusOrToggle"; }
+    Mod+Shift+W { spawn "dms" "ipc" "call" "window-rules" "toggle"; }
+    Mod+Shift+Slash { spawn "dms" "ipc" "call" "keybinds" "toggle" "niri"; }
+
+    // === Workspace & overview navigation ===
+    Mod+Tab { focus-workspace-previous; }
+    Mod+Alt+Up { focus-workspace-up; }
+    Mod+Alt+Down { focus-workspace-down; }
+    Mod+Ctrl+Shift+Up { move-column-to-workspace-up; }
+    Mod+Ctrl+Shift+Down { move-column-to-workspace-down; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+
+    Mod+O { toggle-overview; }
+    Mod+Space { toggle-overview; }
+
+    // === Window & column management ===
+    Mod+Q { close-window; }
+    Alt+F4 { close-window; }
+    Mod+W { maximize-column; }
+    Mod+F { fullscreen-window; }
+    Mod+T { toggle-window-floating; }
+    Mod+C { center-column; }
+    Mod+X { toggle-column-tabbed-display; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Slash { switch-preset-column-width; }
+    Mod+BracketLeft { set-column-width "-10%"; }
+    Mod+BracketRight { set-column-width "+10%"; }
+    Mod+Shift+BracketLeft { set-window-height "-10%"; }
+    Mod+Shift+BracketRight { set-window-height "+10%"; }
+    Mod+Minus { consume-or-expel-window-left; }
+    Mod+Equal { consume-or-expel-window-right; }
+
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+    // === Mouse wheel (niri classic, 30ms cooldown) ===
+    Mod+WheelScrollUp cooldown-ms=30 { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=30 { focus-workspace-down; }
+    Mod+Shift+WheelScrollUp cooldown-ms=30 { focus-column-left; }
+    Mod+Shift+WheelScrollDown cooldown-ms=30 { focus-column-right; }
+
+    // === Screenshots ===
+    Mod+Shift+S { spawn "dms" "screenshot"; }
+    Ctrl+Alt+A { spawn "dms" "screenshot" "draw"; }
+    Print { spawn "dms" "screenshot"; }
+    Ctrl+Print { spawn "dms" "screenshot" "full"; }
+    Alt+Print { spawn "dms" "screenshot" "window"; }
+
+    // === Audio / media / brightness ===
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
+    XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPause allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
+}
+
+// Pull in DMS-managed window rules, dynamic colors, alt-tab highlight, and backdrop blur.
+// Intentionally skip dms/binds.kdl, dms/input.kdl, dms/outputs.kdl, dms/layout.kdl to keep custom settings above.
+include "dms/colors.kdl"
+include "dms/alttab.kdl"
+include "dms/wpblur.kdl"
+include "dms/windowrules.kdl"
+include "dms/binds.kdl"
+include "dms/layout.kdl"
+include "dms/animations.kdl"
+include "dms/input.kdl"

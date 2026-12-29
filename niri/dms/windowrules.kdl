@@ -1,0 +1,58 @@
+// DMS Window Rules - Managed by Dux Modular Shell
+// Do not edit manually - changes may be overwritten
+
+// @id=wr_1798519269321354057 @name=QQ
+window-rule {
+    match app-id="^QQ$" title="^图片查看器$"
+    open-floating true
+    open-on-workspace "chat"
+}
+
+// @id=wr_1798519341063669056 @name=com.nousresearch.hermes
+window-rule {
+    match app-id="^com.nousresearch.hermes$"
+    open-maximized true
+    open-on-workspace "work"
+}
+
+// @id=wr_1798519352187923367 @name=orca-ide
+window-rule {
+    match app-id="^orca-ide$"
+    open-on-workspace "work"
+}
+
+// @id=wr_1798521511040836038 @name=mailx-desktop
+window-rule {
+    match app-id="^mailx-desktop$"
+    open-maximized true
+}
+
+// @id=wr_1798521730822482441 @name=cc-switch
+window-rule {
+    match app-id="^cc-switch$"
+    open-floating true
+}
+
+// @id=wr_1798530284151036034 @name=org.localsend.localsend_app
+window-rule {
+    match app-id="^org.localsend.localsend_app$"
+    open-floating true
+}
+
+// @id=dms-floating-windows @name=DMS Floating Windows
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    open-floating true
+}
+
+// @id=wr_1798553107183114330 @name=steam
+window-rule {
+    match app-id="^steam$"
+    open-on-workspace "sth"
+}
+
+// @id=dms-window-opaque @name=DMS Window Opaque
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
+}

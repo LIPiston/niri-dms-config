@@ -1,0 +1,25 @@
+{
+  "dankKDEConnect": {
+    "enabled": true
+  },
+  "quickCapture": {
+    "enabled": true,
+    "includeCursor": true,
+    "recordMic": false
+  },
+  "dankSoftwareDepot": {
+    "enabled": true,
+    "heldPackages": {
+      "system/rustdesk": "IgnorePkg"
+    },
+    "checkDurationSecs": 34
+  },
+  "dockerManager": {
+    "enabled": true
+  },
+  "niriParallax": {
+    "enabled": true,
+    "scrollOnly": false,
+    "overviewParallax": false
+  }
+}
